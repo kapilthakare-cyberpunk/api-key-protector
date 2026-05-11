@@ -12,11 +12,11 @@ import os
 # Create a queue for communication between processes
 event_queue = multiprocessing.Queue()
 
-class APIKeyProtectorApp(ctk.CTk):
+class AIAPIKeyManagerApp(ctk.CTk):
     def __init__(self, queue):
         super().__init__()
         self.queue = queue
-        self.title("API Key Detector")
+        self.title("AI API Key Manager")
         self.geometry("400x350")
         self.attributes("-topmost", True)
         self.withdraw()
@@ -105,7 +105,7 @@ class APIKeyProtectorApp(ctk.CTk):
 def run_gui_process(queue):
     ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
-    app = APIKeyProtectorApp(queue)
+    app = AIAPIKeyManagerApp(queue)
     app.mainloop()
 
 class TrayApp(rumps.App):

@@ -1,14 +1,14 @@
-# API Key Protector
+# AI API Key Manager
 
 ## About
-API Key Protector is a macOS background utility designed to prevent accidental exposure of sensitive credentials. It monitors the system clipboard for various API key formats and provides a secure, interactive workflow to categorize and store them directly in the macOS Keychain. The application utilizes a multi-process architecture to ensure compatibility between system tray operations and graphical user interface elements on macOS.
+AI API Key Manager is a high-utility productivity tool designed for developers and AI enthusiasts who frequently test various LLM models (OpenAI, Anthropic, Gemini, etc.). It eliminates the tedious and insecure practice of saving API keys in plain-text notes, saved messages, or chat histories. By automatically detecting keys when they are copied to the clipboard, the application provides a seamless one-click workflow to secure them directly in the macOS Keychain.
 
 ## Features
-- Automated Detection: Real-time monitoring for OpenAI, Anthropic, Gemini, AWS, Stripe, and high-entropy generic keys.
-- Secure Storage: Direct integration with macOS Keychain via the keyring library.
-- System Tray Integration: Background execution with a menu bar icon for quick access.
-- Key Management: Comprehensive interface for viewing, copying, and deleting stored credentials.
-- Privacy-First Design: Secrets are never stored in plain text and remain local to the user's machine.
+- Instant Capture: Automatically detects API keys the moment you copy them from a provider's dashboard.
+- Zero-Hassle Security: Moves keys from your clipboard to the secure macOS Keychain—no plain-text storage.
+- Unified Management: A central interface to view, copy, and delete keys for multiple AI providers.
+- Productivity Focused: Saves time for users experimenting with different models by managing all credentials in one place.
+- Native Integration: Lightweight system tray icon and native macOS security integration.
 
 ## Installation
 The application requires Python 3.14 or later and Homebrew for Tcl/Tk support.
@@ -20,8 +20,8 @@ brew install python-tk@3.14
 
 2. Clone the repository and set up the environment:
 ```bash
-git clone https://github.com/kapilthakare-cyberpunk/api-key-protector.git
-cd api-key-protector
+git clone https://github.com/kapilthakare-cyberpunk/ai-api-key-manager.git
+cd ai-api-key-manager
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -33,12 +33,12 @@ Launch the application using the provided script:
 ./launch.sh
 ```
 
-Once running, copy any supported API key format to your clipboard. A popup window will appear requesting a label for the key. Saved keys can be managed via the menu bar icon (Key icon).
+Once running, simply copy an API key from any major AI provider. The manager will automatically prompt you to save it with a friendly label. Access your saved keys anytime via the 🔑 icon in your Mac's menu bar.
 
 ## Roadmap
-- [ ] Support for additional cloud provider key formats (Azure, Google Cloud).
-- [ ] Optional sync with encrypted cloud backups.
-- [ ] CLI interface for secret retrieval.
+- [ ] Exportable encrypted backups.
+- [ ] Browser extension for even tighter dashboard integration.
+- [ ] Support for broader developer secrets beyond AI keys.
 
 ## License
 Distributed under the MIT License. See `LICENSE` for more information.
