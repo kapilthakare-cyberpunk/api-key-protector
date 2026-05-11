@@ -1,56 +1,44 @@
-# 🔑 API Key Protector
+# API Key Protector
 
-A lightweight, exclusive macOS background application that automatically detects when an API key is copied to the clipboard, prompts you to categorize it, and securely saves it to your macOS Keychain.
+## About
+API Key Protector is a macOS background utility designed to prevent accidental exposure of sensitive credentials. It monitors the system clipboard for various API key formats and provides a secure, interactive workflow to categorize and store them directly in the macOS Keychain. The application utilizes a multi-process architecture to ensure compatibility between system tray operations and graphical user interface elements on macOS.
 
 ## Features
-
-- **Automatic Detection**: Monitors clipboard for OpenAI, Anthropic, Gemini, AWS, Stripe, and generic high-entropy keys.
-- **Modern UI**: Dark-mode popup interface built with `customtkinter`.
-- **macOS Keychain Integration**: Uses the `keyring` library to store secrets in your system's secure storage.
-- **System Tray Access**: Quietly lives in your menu bar for quick access to your saved keys.
-- **Key Manager**: View, copy, or delete your saved keys through a dedicated management window.
-- **Safe & Private**: Your keys never touch plain text files and are never sent to a server.
+- Automated Detection: Real-time monitoring for OpenAI, Anthropic, Gemini, AWS, Stripe, and high-entropy generic keys.
+- Secure Storage: Direct integration with macOS Keychain via the keyring library.
+- System Tray Integration: Background execution with a menu bar icon for quick access.
+- Key Management: Comprehensive interface for viewing, copying, and deleting stored credentials.
+- Privacy-First Design: Secrets are never stored in plain text and remain local to the user's machine.
 
 ## Installation
+The application requires Python 3.14 or later and Homebrew for Tcl/Tk support.
 
-### Prerequisites
+1. Install system dependencies:
+```bash
+brew install python-tk@3.14
+```
 
-- macOS (Tested on Apple Silicon)
-- Python 3.14+
-- Homebrew (for `tcl-tk` support)
-
-### Setup
-
-1. **Install System Dependencies**:
-   ```bash
-   brew install python-tk@3.14
-   ```
-
-2. **Clone and Setup**:
-   ```bash
-   git clone <your-repo-url>
-   cd api-key-protector
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-3. **Launch**:
-   ```bash
-   ./launch.sh
-   ```
+2. Clone the repository and set up the environment:
+```bash
+git clone https://github.com/kapilthakare-cyberpunk/api-key-protector.git
+cd api-key-protector
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
 ## Usage
+Launch the application using the provided script:
+```bash
+./launch.sh
+```
 
-1. **Copy a Key**: Whenever you copy a supported API key, a popup will appear.
-2. **Save**: Enter a label (e.g., "Development") and click "Save to Keychain".
-3. **Manage**: Click the 🔑 icon in your Menu Bar to open the Manager, where you can copy keys back to your clipboard or delete them.
+Once running, copy any supported API key format to your clipboard. A popup window will appear requesting a label for the key. Saved keys can be managed via the menu bar icon (Key icon).
 
-## Security
-
-- Secrets are stored exclusively in the **macOS Keychain**.
-- The app uses a local JSON index (`~/.api_key_index.json`) to track *only the names* of your saved keys for listing in the UI.
+## Roadmap
+- [ ] Support for additional cloud provider key formats (Azure, Google Cloud).
+- [ ] Optional sync with encrypted cloud backups.
+- [ ] CLI interface for secret retrieval.
 
 ## License
-
-MIT
+Distributed under the MIT License. See `LICENSE` for more information.
